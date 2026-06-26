@@ -16,7 +16,7 @@ export function Hero() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActiveService((current) => (current + 1) % HYBRID_SERVICES.length);
-    }, 1800);
+    }, 2600);
     return () => window.clearInterval(timer);
   }, []);
 

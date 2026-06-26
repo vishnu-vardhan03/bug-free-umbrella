@@ -1,23 +1,33 @@
+"use client";
+
 import { useEffect } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
   useEffect(() => {
-    const lenis = new Lenis({ 
-      duration: 1.2, 
+    const lenis = new Lenis({
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true
+      smoothWheel: true,
     });
-    
+
     (window as any).lenis = lenis;
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    const id = requestAnimationFrame(raf);
+    // Keep GSAP ScrollTrigger in sync with Lenis
+    lenis.on("scroll", ScrollTrigger.update);
 
-    // Global click handler to intercept internal anchor links for smooth scrolling via Lenis
+    // Use GSAP ticker to drive Lenis raf loop
+    const gsapTicker = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(gsapTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    // Global click handler for smooth anchor scrolling
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest("a");
@@ -30,7 +40,7 @@ export function SmoothScroll() {
             lenis.scrollTo(href, {
               offset: 0,
               duration: 1.2,
-              immediate: false
+              immediate: false,
             });
           }
         }
@@ -40,11 +50,12 @@ export function SmoothScroll() {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
-      cancelAnimationFrame(id);
+      gsap.ticker.remove(gsapTicker);
       document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
       delete (window as any).lenis;
     };
   }, []);
+
   return null;
 }

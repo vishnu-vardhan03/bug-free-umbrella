@@ -342,8 +342,31 @@ html.lenis, html.lenis body { height: auto; }
   transform: translateX(115%);
 }
 
+.site-scroll-reveal {
+  opacity: 0;
+  transform: translateY(2.25rem);
+  filter: blur(10px);
+  transition:
+    opacity .85s cubic-bezier(.22, 1, .36, 1) var(--site-reveal-delay, 0ms),
+    transform .85s cubic-bezier(.22, 1, .36, 1) var(--site-reveal-delay, 0ms),
+    filter .85s cubic-bezier(.22, 1, .36, 1) var(--site-reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.site-scroll-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .grid-scroll-card { opacity: 1; transform: none; transition: none; }
+  .grid-scroll-card,
+  .site-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 /* Keep the main site as one continuous canvas; cards and glows provide the section hierarchy. */

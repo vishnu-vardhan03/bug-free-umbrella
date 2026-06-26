@@ -10,7 +10,11 @@ export function Contact() {
     <div className="relative mx-auto max-w-[1200px]">
       <div className="max-w-4xl text-left"><span className="text-xs font-bold uppercase tracking-[.24em] text-[#7dd3fc]">Choose your path</span><h2 className="mt-5 text-4xl font-black leading-tight tracking-tight md:text-6xl">Stop choosing between firms you can&apos;t afford and <span className="text-brand-gradient-flow">AI you can&apos;t audit.</span></h2><p className="mt-6 text-base leading-relaxed text-white/75 md:text-lg">4AT Hybrid is the third option — AI runs the speed, our senior practitioners run the judgment, you run your business. Pick the path that fits where you are.</p></div>
       <div className="mt-12 grid gap-5 md:grid-cols-3">{paths.map((path, index) => <article key={path.title} className="relative flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1020]/85 p-7 md:p-8"><div className="absolute -right-10 -top-10 size-44 rounded-full opacity-30 blur-3xl" style={{ backgroundColor: path.color }} /><div className="relative"><span className="text-sm font-bold" style={{ color: path.color }}>0{index + 1}</span><h3 className="mt-6 text-3xl font-black leading-tight">{path.title}</h3><p className="mt-5 text-sm font-semibold leading-relaxed" style={{ color: path.color }}>{path.audience}</p><p className="mt-5 text-sm leading-relaxed text-white/75 md:text-base">{path.body}</p></div><a href={path.href} className="relative mt-auto inline-flex w-fit items-center gap-2 pt-8 text-sm font-bold" style={{ color: path.color }}>{path.action} <span aria-hidden="true">→</span></a></article>)}</div>
-      <p className="mx-auto mt-12 max-w-3xl text-center text-xl font-semibold leading-relaxed text-white md:text-2xl">Every month you wait is another close cycle, another audit prep, another tax season run the old way.</p>
+      <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-xl border border-white/15 bg-white/[0.04] p-[1px] shadow-[0_24px_80px_rgba(56,189,248,0.12)]">
+        <p className="rounded-xl bg-[#060914]/90 px-6 py-7 text-center text-2xl font-black leading-tight tracking-tight text-white md:px-10 md:py-9 md:text-4xl">
+          Every month you wait is another <span className="text-brand-gradient-flow">close cycle</span>, another <span className="text-brand-gradient-flow">audit prep</span>, another <span className="text-brand-gradient-flow">tax season</span> run the old way.
+        </p>
+      </div>
     </div>
   </section>;
 }

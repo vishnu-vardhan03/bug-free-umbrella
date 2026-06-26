@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import AboutClient from "./AboutClient";
 
 export const metadata: Metadata = {
-  title: "About Us — 4AT",
-  description: "Learn more about 4AT, our team, and how we empower businesses to harness AI's true potential.",
+  title: "About Us - 4AT",
+  description: "Explore 4AT's vision and mission for hybrid finance services powered by people, process, and AI.",
 };
 
 export default function About() {

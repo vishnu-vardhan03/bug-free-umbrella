@@ -85,7 +85,6 @@ export function Nav() {
           <a href="#services" className={`transition-colors ${isDarkBg ? "hover:text-white" : "hover:text-black"}`}>Services</a>
           <a href="#product" className={`transition-colors ${isDarkBg ? "hover:text-white" : "hover:text-black"}`}>Product</a>
           <a href="#academy" className={`transition-colors ${isDarkBg ? "hover:text-white" : "hover:text-black"}`}>Academy</a>
-          <a href="#carrers" className={`transition-colors ${isDarkBg ? "hover:text-white" : "hover:text-black"}`}>Carrers</a>
           <a href="#contact" className={`transition-colors ${isDarkBg ? "hover:text-white" : "hover:text-black"}`}>Contact us</a>
         </nav>
         <a

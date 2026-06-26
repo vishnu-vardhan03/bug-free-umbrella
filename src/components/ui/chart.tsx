@@ -92,15 +92,43 @@ ${colorConfig
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
+type ChartTooltipPayloadItem = {
+  color?: string;
+  dataKey?: string | number;
+  name?: string | number;
+  payload?: Record<string, unknown>;
+  type?: string;
+  value?: number | string;
+};
+
+type ChartLegendPayloadItem = {
+  color?: string;
+  dataKey?: string | number;
+  type?: string;
+  value?: string | number;
+};
+
 const ChartTooltipContent = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
-    React.ComponentProps<"div"> & {
+  React.ComponentProps<"div"> & {
+      active?: boolean;
+      color?: string;
+      formatter?: (
+        value: number | string,
+        name: string | number,
+        item: ChartTooltipPayloadItem,
+        index: number,
+        payload?: Record<string, unknown>,
+      ) => React.ReactNode;
       hideLabel?: boolean;
       hideIndicator?: boolean;
       indicator?: "line" | "dot" | "dashed";
+      label?: string | number;
+      labelClassName?: string;
+      labelFormatter?: (label: React.ReactNode, payload: ChartTooltipPayloadItem[]) => React.ReactNode;
       nameKey?: string;
       labelKey?: string;
+      payload?: ChartTooltipPayloadItem[];
     }
 >(
   (
@@ -170,7 +198,9 @@ const ChartTooltipContent = React.forwardRef<
             .map((item, index) => {
               const key = `${nameKey || item.name || item.dataKey || "value"}`;
               const itemConfig = getPayloadConfigFromPayload(config, item, key);
-              const indicatorColor = color || item.payload.fill || item.color;
+              const payloadFill =
+                typeof item.payload?.fill === "string" ? item.payload.fill : undefined;
+              const indicatorColor = color || payloadFill || item.color;
 
               return (
                 <div
@@ -243,9 +273,11 @@ const ChartLegend = RechartsPrimitive.Legend;
 const ChartLegendContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div"> &
-    Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
+    {
       hideIcon?: boolean;
       nameKey?: string;
+      payload?: ChartLegendPayloadItem[];
+      verticalAlign?: "top" | "middle" | "bottom";
     }
 >(({ className, hideIcon = false, payload, verticalAlign = "bottom", nameKey }, ref) => {
   const { config } = useChart();

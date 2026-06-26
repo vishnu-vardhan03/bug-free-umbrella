@@ -37,8 +37,14 @@ export function Clients() {
             <p className="text-xs font-bold uppercase tracking-[.24em] text-[#7dd3fc]">
               Trusted worldwide
             </p>
-            <h2 className="mt-4 whitespace-nowrap text-[clamp(2rem,5.4vw,7rem)] font-black leading-[.86] tracking-tight">
-              Helping <span className="text-brand-gradient">120+ clients</span> worldwide.
+            <h2 className="mt-4 max-w-full text-center text-[clamp(1.55rem,6.8vw,8.8rem)] font-black uppercase leading-[.86] tracking-tight sm:text-[clamp(2.5rem,6.8vw,8.8rem)]">
+              <span className="block whitespace-nowrap">
+                Helping{" "}
+                <span className="inline-block text-brand-gradient-flow drop-shadow-[0_0_28px_rgba(125,211,252,0.38)]">
+                  120+ clients
+                </span>
+              </span>
+              <span className="mt-1 block">worldwide.</span>
             </h2>
           </div>
         </div>

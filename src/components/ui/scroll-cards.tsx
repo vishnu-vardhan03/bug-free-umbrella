@@ -6,6 +6,9 @@ export type ScrollCardItem = {
   action: string;
   outcome: string;
   color: string;
+  painLabel?: string;
+  actionLabel?: string;
+  outcomeLabel?: string;
 };
 
 type CardsParallaxProps = {
@@ -58,7 +61,9 @@ function ScrollCard({
           <div className="grid gap-4 md:grid-cols-3 md:items-stretch">
             <div className="flex flex-col rounded-2xl border border-white/10 bg-black/20 p-5">
               <span className="text-xs font-bold text-white/35">01</span>
-              <h4 className="mt-2 text-base font-black text-white">The pain</h4>
+              <h4 className="mt-2 text-base font-black text-white">
+                {item.painLabel ?? "The pain"}
+              </h4>
               <p className="mt-3 text-sm leading-relaxed text-white/75">
                 {item.pain}
               </p>
@@ -74,7 +79,7 @@ function ScrollCard({
                 02
               </span>
               <h4 className="mt-2 text-base font-black" style={{ color: item.color }}>
-                What 4AT does
+                {item.actionLabel ?? "What 4AT does"}
               </h4>
               <p className="mt-3 text-sm leading-relaxed text-white/80">
                 {item.action}
@@ -91,7 +96,7 @@ function ScrollCard({
                 03
               </span>
               <h4 className="mt-2 text-base font-black" style={{ color: item.color }}>
-                The outcome
+                {item.outcomeLabel ?? "The outcome"}
               </h4>
               <p className="mt-3 text-sm font-medium leading-relaxed text-white">
                 {item.outcome}

@@ -7,8 +7,8 @@ const steps = [
     number: "01",
     timing: "Day 0",
     title: "Subscribe",
-    body: "Pick your plan on the website. Pay your first month. That's the entire procurement cycle.",
-    detail: "No SOW. No legal review. No 6-week sales cycle.",
+    body: "Pick your plan on the website. Pay your first month. Your team starts immediately.",
+    detail: "No legal review. No 6-week sales cycle.",
     color: "#38bdf8",
   },
   {
@@ -82,8 +82,7 @@ export function HowItWorks() {
               How an engagement works
             </span>
             <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight md:text-5xl">
-              Four steps.{" "}
-              <span className="text-brand-gradient-flow">No SOW. No procurement cycle.</span>
+              <span className="text-brand-gradient-flow">Four steps.</span>
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">
               The teams who switch to 4AT Hybrid all share one thing — they&apos;re done

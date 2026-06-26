@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import profilePhoto from "@/assets/uploaded_face.jpg";
 import logo from "@/assets/logo.png";
 
+const revealEase = [0.16, 1, 0.3, 1] as const;
+
 const AVATARS = [
   profilePhoto.src,
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80",
@@ -15,7 +17,7 @@ const reveal = (delay = 0) => ({
   initial: { opacity: 0, y: 32 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+  transition: { duration: 0.65, delay, ease: revealEase },
 });
 
 export function FeaturesGrid() {
